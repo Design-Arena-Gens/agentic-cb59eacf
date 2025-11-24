@@ -1,0 +1,233 @@
+:root {
+  --bg: #0a0b10;
+  --card: #11131a;
+  --card-2: #0e1017;
+  --text: #e7ecf3;
+  --muted: #a5b0c0;
+  --primary: #6fe3ff;
+  --accent: #a78bfa;
+  --border: #1c2030;
+  --glow: 0 10px 40px rgba(111, 227, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(111, 227, 255, 0.08), transparent),
+              radial-gradient(1200px 800px at 90% 10%, rgba(167, 139, 250, 0.08), transparent),
+              var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px 80px;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  background: rgba(10,11,16,0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--primary);
+}
+.brand.big {
+  font-size: 28px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+}
+.links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+.links a:hover {
+  color: var(--text);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #12141d, #0f1119);
+  color: var(--text);
+  text-decoration: none;
+}
+.button.primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #2a3bff33, #6fe3ff22);
+  box-shadow: var(--glow);
+}
+.button.ghost {
+  background: transparent;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.hero {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 64px 0 24px;
+}
+.hero .lead {
+  color: var(--muted);
+  max-width: 820px;
+  margin: 10px auto 20px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.section {
+  margin: 40px 0;
+}
+.section-header h2 {
+  margin: 0 0 6px 0;
+}
+.muted {
+  color: var(--muted);
+}
+.section-content {
+  margin-top: 18px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .grid.two, .grid.three, .grid.four {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset, 0 30px 60px rgba(0,0,0,0.25);
+}
+.card-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.card-desc {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.badge {
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #151826, #0c0f18);
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+}
+.list li {
+  margin: 6px 0;
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+}
+.tl-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer {
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.2fr 1fr 1fr;
+}
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.footer-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.legal {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+a {
+  color: var(--primary);
+}
+a:hover {
+  opacity: 0.9;
+}
+
+h1 {
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.1;
+  margin: 10px 0;
+}
+h2 {
+  font-size: clamp(18px, 2.2vw, 26px);
+}
